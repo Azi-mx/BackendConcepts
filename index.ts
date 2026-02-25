@@ -1,9 +1,9 @@
-const express = require('express');
+import express, { type Request, type Response } from 'express';
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-app.get('/', (req, res) => {
+app.get('/', (req: Request, res: Response) => {
   res.json({ message: 'Hello World' });
 });
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
